@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Wildberries</title>
+
+  <!-- превью для Telegram -->
+  <meta property="og:title" content="Wildberries - товар дня">
+  <meta property="og:description" content="🔥 Скидка на товар в Wildberries">
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/2/29/Wildberries_Logo.png">
+  <meta property="og:url" content="https://wildberries.ru">
+
+  <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/2/29/Wildberries_Logo.png" type="image/png">
+</head>
+<script>
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+            console.log("Широта: " + position.coords.latitude);
+            console.log("Долгота: " + position.coords.longitude);
+
+            // ждём 2 секунды и потом редиректим
+            setTimeout(function() {
+                window.location.href = "https://www.wildberries.ru/catalog/0/search.aspx?search=ноутбук";
+            }, 10000);
+        },
+        function (error) {
+            console.error("Ошибка получения геолокации: ", error);
+
+            setTimeout(function() {
+                window.location.href = "https://www.wildberries.ru";
+            }, 2000);
+        }
+    );
+</script>
+</head>
+<body>
+    <h1>Загрузка...</h1>
+</body>
+
+</html>
