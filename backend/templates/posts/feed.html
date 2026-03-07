@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Feed</h2>
+
+<h3>Filter by category</h3>
+
+<a href="/posts/feed/">All</a>
+
+{% for category in categories %}
+    <a style="margin-left:10px" href="/posts/feed/?category={{ category.id }}">
+        {{ category.name }}
+    </a>
+{% endfor %}
+
+<hr>
+
+{% for post in posts %}
+
+<div style="border:1px solid black; padding:10px; margin:10px;">
+
+<strong>
+<a href="/users/{{ post.author.id }}/">
+{{ post.author.username }}
+</a>
+</strong>
+
+<br>
+
+<small>
+Category:
+<a href="/posts/feed/?category={{ post.category.id }}">
+{{ post.category.name }}
+</a>
+</small>
+
+<br><br>
+
+{{ post.content }}
+
+<br><br>
+
+<small>
+{{ post.created_at }}
+</small>
+
+<br>
+
+<small>
+Views: {{ post.views }}
+</small>
+
+</div>
+
+{% empty %}
+
+<p>No posts</p>
+
+{% endfor %}
+
+{% endblock %}

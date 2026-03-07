@@ -1,0 +1,30 @@
+<h1>{{ profile_user.username }}</h1>
+
+{% if request.user.id != profile_user.id %}
+
+    {% if is_friend %}
+        <a href="/users/unfollow/{{ profile_user.id }}/">
+            Unfollow
+        </a>
+    {% else %}
+        <a href="/users/follow/{{ profile_user.id }}/">
+            Follow
+        </a>
+    {% endif %}
+
+{% endif %}
+
+<hr>
+
+<h2>Posts</h2>
+
+<ul>
+{% for post in posts %}
+<li>
+<h3>{{ post.title }}</h3>
+<p>{{ post.content }}</p>
+</li>
+{% empty %}
+<p>No posts yet</p>
+{% endfor %}
+</ul>

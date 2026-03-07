@@ -1,0 +1,13 @@
+<h1>My Friends</h1>
+
+<a href="/users/">All users</a>
+
+<ul>
+{% for friend in friends %}
+<li>
+<a href="/users/{{ friend.id }}/">
+{{ friend.username }}
+</a>
+</li>
+{% endfor %}
+</ul>

@@ -21,6 +21,9 @@ urlpatterns = [
     path('api/posts/', include('apps.posts.urls')),
     path('api/comments/', include('apps.comments.urls')),
     path('api/friends/', include('apps.friends.urls')),
+
+    path('posts/', include('apps.posts.urls')),
+    path("users/", include("apps.users.urls")),
 ]
 
 # MEDIA files (for development)
