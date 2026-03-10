@@ -1,12 +1,3 @@
-'''from django.urls import path
-from .views import UsersListView, add_friend
-
-urlpatterns = [
-    path("", UsersListView.as_view(), name="users-list"),
-    path("add/<int:user_id>/", add_friend, name="add-friend"),
-]'''
-
-
 from django.urls import path
 from .views import (
     UsersListView,
@@ -16,6 +7,10 @@ from .views import (
     unfollow_user
 )
 
+from .views import create_post
+
+from .views import profile_view, edit_profile
+
 urlpatterns = [
     path("", UsersListView.as_view(), name="users-list"),
     path("friends/", FriendsListView.as_view(), name="friends-list"),
@@ -24,4 +19,11 @@ urlpatterns = [
 
     path("follow/<int:user_id>/", follow_user, name="follow-user"),
     path("unfollow/<int:user_id>/", unfollow_user, name="unfollow-user"),
+
+    path("create-post/", create_post, name="create-post"),
+
+    path("profile/", profile_view, name="profile"),
+
+    path("edit-profile/", edit_profile, name="edit-profile"),
 ]
+

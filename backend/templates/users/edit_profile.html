@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Edit profile</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <p>
+        Status:
+        <input type="text" name="status" value="{{ profile.status }}">
+    </p>
+
+    <p>
+        Avatar:
+        <input type="file" name="avatar">
+    </p>
+
+    {% if profile.avatar %}
+        <p>Current avatar:</p>
+        <img src="{{ profile.avatar.url }}" width="120">
+    {% endif %}
+
+    <br><br>
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>
+
+{% endblock %}

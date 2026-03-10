@@ -9,9 +9,9 @@
 <a href="/posts/feed/">All</a>
 
 {% for category in categories %}
-    <a style="margin-left:10px" href="/posts/feed/?category={{ category.id }}">
-        {{ category.name }}
-    </a>
+<a style="margin-left:10px" href="/posts/feed/?category={{ category.id }}">
+{{ category.name }}
+</a>
 {% endfor %}
 
 <hr>
@@ -20,11 +20,21 @@
 
 <div style="border:1px solid black; padding:10px; margin:10px;">
 
+<div style="display:flex; align-items:center">
+
+{% if post.author.profile.avatar %}
+<img src="{{ post.author.profile.avatar.url }}" width="50" style="margin-right:10px; border-radius:50%;">
+{% else %}
+<img src="/media/default_avatar.png" width="50" style="margin-right:10px; border-radius:50%;">
+{% endif %}
+
 <strong>
 <a href="/users/{{ post.author.id }}/">
 {{ post.author.username }}
 </a>
 </strong>
+
+</div>
 
 <br>
 

@@ -1,4 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
 <h1>{{ profile_user.username }}</h1>
+
+<!-- Avatar -->
+
+{% if profile_user.profile.avatar %}
+    <img src="{{ profile_user.profile.avatar.url }}" width="120">
+{% else %}
+    <img src="/media/default_avatar.png" width="120">
+{% endif %}
+
+<!-- Status -->
+
+<p>{{ profile_user.profile.status }}</p>
+
+<!-- Edit profile button -->
+
+{% if request.user.id == profile_user.id %}
+    <a href="/users/edit-profile/">Edit profile</a>
+{% endif %}
+
+<hr>
+
+<!-- Follow / Unfollow -->
 
 {% if request.user.id != profile_user.id %}
 
@@ -16,15 +42,53 @@
 
 <hr>
 
+<!-- Create post -->
+
+{% if request.user.id == profile_user.id %}
+
+<h3>New Post</h3>
+
+<form method="post" action="/users/create-post/">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Post
+    </button>
+
+</form>
+
+<hr>
+
+{% endif %}
+
+<!-- Posts list -->
+
 <h2>Posts</h2>
 
 <ul>
+
 {% for post in posts %}
+
 <li>
+
 <h3>{{ post.title }}</h3>
+
 <p>{{ post.content }}</p>
+
+<small>
+{{ post.created_at }}
+</small>
+
 </li>
+
 {% empty %}
+
 <p>No posts yet</p>
+
 {% endfor %}
+
 </ul>
+
+{% endblock %}
