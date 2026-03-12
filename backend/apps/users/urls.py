@@ -11,6 +11,13 @@ from .views import create_post
 
 from .views import profile_view, edit_profile
 
+from .views import register_view, login_view
+from django.contrib.auth.views import LogoutView
+
+
+
+from .views import logout_view
+
 urlpatterns = [
     path("", UsersListView.as_view(), name="users-list"),
     path("friends/", FriendsListView.as_view(), name="friends-list"),
@@ -25,5 +32,9 @@ urlpatterns = [
     path("profile/", profile_view, name="profile"),
 
     path("edit-profile/", edit_profile, name="edit-profile"),
+
+    path("register/", register_view, name="register"),
+    path("login/", login_view, name="login"),
+    path("logout/", logout_view, name="logout"),
 ]
 

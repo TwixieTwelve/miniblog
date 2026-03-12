@@ -32,10 +32,10 @@ INSTALLED_APPS = [
     'corsheaders',
 
     # Local apps
-    'apps.users',
     'apps.posts',
     'apps.comments',
     'apps.friends',
+    "apps.users.apps.UsersConfig",
 ]
 
 # =========================

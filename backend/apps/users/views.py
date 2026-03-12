@@ -11,6 +11,9 @@ from apps.posts.forms import PostForm
 from django.contrib.auth.decorators import login_required
 from .models import Profile
 
+from django.contrib.auth import authenticate, login
+from django.contrib.auth.forms import AuthenticationForm
+from .forms import RegisterForm
 
 User = get_user_model()
 
@@ -39,28 +42,6 @@ class FriendsListView(LoginRequiredMixin, TemplateView):
         return render(request, self.template_name, {"friends": friends})
 
 
-'''class UserProfileView(LoginRequiredMixin, TemplateView):
-    template_name = "users/profile.html"
-
-    def get(self, request, user_id, *args, **kwargs):
-        profile_user = get_object_or_404(User, id=user_id)
-
-        is_friend = Friendship.objects.filter(
-            user=request.user,
-            friend=profile_user
-        ).exists()
-
-        posts = Post.objects.filter(
-            author=profile_user
-        ).order_by("-created_at")
-
-        return render(request, self.template_name, {
-            "profile_user": profile_user,
-            "is_friend": is_friend,
-            "posts": posts
-        })'''
-
-
 def follow_user(request, user_id):
     friend = get_object_or_404(User, id=user_id)
 
@@ -83,25 +64,6 @@ def unfollow_user(request, user_id):
     return redirect("user-profile", user_id=user_id)
 
 
-'''class UserProfileView(LoginRequiredMixin, TemplateView):
-    template_name = "users/profile.html"
-
-    def get(self, request, user_id, *args, **kwargs):
-
-        profile_user = get_object_or_404(User, id=user_id)
-
-        posts = Post.objects.filter(
-            author=profile_user
-        ).order_by("-created_at")
-
-        form = PostForm()
-
-        return render(request, self.template_name, {
-            "profile_user": profile_user,
-            "posts": posts,
-            "form": form
-        })'''
-
 
 class UserProfileView(LoginRequiredMixin, TemplateView):
     template_name = "users/profile.html"
@@ -110,7 +72,6 @@ class UserProfileView(LoginRequiredMixin, TemplateView):
 
         profile_user = get_object_or_404(User, id=user_id)
 
-        # проверяем подписку
         is_friend = Friendship.objects.filter(
             user=request.user,
             friend=profile_user
@@ -124,9 +85,9 @@ class UserProfileView(LoginRequiredMixin, TemplateView):
 
         return render(request, self.template_name, {
             "profile_user": profile_user,
-            "is_friend": is_friend,
             "posts": posts,
-            "form": form
+            "form": form,
+            "is_friend": is_friend
         })
 
 def create_post(request):
@@ -176,3 +137,65 @@ def edit_profile(request):
         return redirect("profile")
 
     return render(request, "users/edit_profile.html", {"profile": profile})
+
+
+#REGISTER
+
+def register_view(request):
+
+    if request.user.is_authenticated:
+        return redirect(f"/users/{request.user.id}/")
+
+    if request.method == "POST":
+
+        form = RegisterForm(request.POST)
+
+        if form.is_valid():
+
+            user = form.save()
+
+            login(request, user)
+
+            return redirect(f"/users/{user.id}/")
+
+    else:
+        form = RegisterForm()
+
+    return render(request, "users/register.html", {"form": form})
+
+
+
+#LOGIN
+
+def login_view(request):
+
+    if request.user.is_authenticated:
+        return redirect(f"/users/{request.user.id}/")
+
+    if request.method == "POST":
+
+        form = AuthenticationForm(request, data=request.POST)
+
+        if form.is_valid():
+
+            user = form.get_user()
+            login(request, user)
+
+            return redirect(f"/users/{user.id}/")
+
+    else:
+        form = AuthenticationForm()
+
+    return render(request, "users/login.html", {"form": form})
+
+
+#LOGOUT
+
+
+from django.contrib.auth import logout
+
+def logout_view(request):
+
+    logout(request)
+
+    return redirect("/users/login/")

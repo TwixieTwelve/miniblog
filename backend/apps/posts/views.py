@@ -18,30 +18,58 @@ from apps.posts.models import Category
 
 
 
-class FeedView(APIView):
-    permission_classes = [IsAuthenticated]
+class FeedView(LoginRequiredMixin, TemplateView):
+    template_name = "posts/feed.html"
 
-    def get(self, request):
-        user = request.user
+    def get(self, request, *args, **kwargs):
 
-        friends_ids = Friendship.objects.filter(
-            user=user
-        ).values_list("friend_id", flat=True)
+        category_id = request.GET.get("category")
 
-        posts = Post.objects.feed_for_user(request.user)
+        posts = Post.objects.all().order_by("-created_at")
 
-        serializer = PostSerializer(posts, many=True)
-        return Response(serializer.data)
+        if category_id:
+            posts = posts.filter(category_id=category_id)
+
+        categories = Category.objects.all()
+
+        return render(request, self.template_name, {
+            "posts": posts,
+            "categories": categories
+        })
     
 
 
-class FeedPageView(LoginRequiredMixin, TemplateView):
+    
+
+
+''''class FeedPageView(LoginRequiredMixin, TemplateView):
     template_name = "posts/feed.html"
 
     def get(self, request, *args, **kwargs):
         category_id = request.GET.get("category")
 
         posts = Post.objects.feed_for_user(request.user)
+
+        if category_id:
+            posts = posts.filter(category_id=category_id)
+
+        categories = Category.objects.all()
+
+        return render(request, self.template_name, {
+            "posts": posts,
+            "categories": categories,
+        })'''
+
+
+
+class FeedPageView(LoginRequiredMixin, TemplateView):
+    template_name = "posts/feed.html"
+
+    def get(self, request, *args, **kwargs):
+
+        category_id = request.GET.get("category")
+
+        posts = Post.objects.all().order_by("-created_at")
 
         if category_id:
             posts = posts.filter(category_id=category_id)
