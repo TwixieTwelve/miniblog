@@ -30,6 +30,7 @@ urlpatterns = [
 
     path('posts/', include('apps.posts.urls')),
     path("users/", include("apps.users.urls")),
+    path('comments/', include('apps.comments.urls')),
 ]
 
 # MEDIA files (for development)

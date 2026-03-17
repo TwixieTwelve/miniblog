@@ -2,7 +2,9 @@ from django.db import models
 from django.conf import settings
 from apps.friends.models import Friendship
 
+from django.contrib.auth import get_user_model
 
+from taggit.managers import TaggableManager
 # =========================
 # Custom Manager
 # =========================
@@ -70,6 +72,8 @@ class Post(models.Model):
 
     updated_at = models.DateTimeField(auto_now=True)
 
+    tags = TaggableManager()
+
     # подключаем кастомный manager
     objects = PostManager()
 
@@ -81,3 +85,35 @@ class Post(models.Model):
 
     def __str__(self):
         return f"{self.author} - {self.content[:30]}"
+    
+
+    from django.contrib.auth import get_user_model
+
+User = get_user_model()
+
+
+
+
+
+class PostLike(models.Model):
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE
+    )
+
+    post = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE,
+        related_name="likes"
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    class Meta:
+        unique_together = ("user", "post")
+
+    def __str__(self):
+        return f"{self.user} likes {self.post.id}"

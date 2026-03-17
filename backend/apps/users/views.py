@@ -15,6 +15,9 @@ from django.contrib.auth import authenticate, login
 from django.contrib.auth.forms import AuthenticationForm
 from .forms import RegisterForm
 
+from apps.posts.forms import PostForm  # убедись, что импорт есть
+
+
 User = get_user_model()
 
 
@@ -90,6 +93,12 @@ class UserProfileView(LoginRequiredMixin, TemplateView):
             "is_friend": is_friend
         })
 
+
+
+
+
+from apps.posts.forms import PostForm
+
 def create_post(request):
 
     if request.method == "POST":
@@ -97,12 +106,19 @@ def create_post(request):
         form = PostForm(request.POST)
 
         if form.is_valid():
+
             post = form.save(commit=False)
             post.author = request.user
-            post.save()
+            post.save()  # ✅ теперь у поста есть ID
+
+            # 🔥 теперь безопасно добавляем теги
+            tags = request.POST.get("tags")
+
+            if tags:
+                tag_list = [tag.strip() for tag in tags.split(",")]
+                post.tags.set(tag_list)
 
     return redirect("user-profile", user_id=request.user.id)
-
 
 
 

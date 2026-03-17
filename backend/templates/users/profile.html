@@ -7,88 +7,82 @@
 <!-- Avatar -->
 
 {% if profile_user.profile.avatar %}
-    <img src="{{ profile_user.profile.avatar.url }}" width="120">
+<img src="{{ profile_user.profile.avatar.url }}" width="120">
 {% else %}
-    <img src="/media/default_avatar.png" width="120">
+<img src="/media/default_avatar.png" width="120">
 {% endif %}
-
-<!-- Status -->
 
 <p>{{ profile_user.profile.status }}</p>
 
-<!-- Edit profile button -->
-
 {% if request.user.id == profile_user.id %}
-    <a href="/users/edit-profile/">Edit profile</a>
-{% endif %}
+
+<a href="/users/edit-profile/">Edit profile</a>
 
 <hr>
 
-<!-- Follow / Unfollow -->
-
-{% if request.user.id != profile_user.id %}
-
-    {% if is_friend %}
-        <a href="/users/unfollow/{{ profile_user.id }}/">
-            Unfollow
-        </a>
-    {% else %}
-        <a href="/users/follow/{{ profile_user.id }}/">
-            Follow
-        </a>
-    {% endif %}
-
-{% endif %}
-
-<hr>
-
-<!-- Create post -->
-
-{% if request.user.id == profile_user.id %}
-
-<h3>New Post</h3>
+<h3>Create Post</h3>
 
 <form method="post" action="/users/create-post/">
-    {% csrf_token %}
+{% csrf_token %}
 
-    {{ form.as_p }}
+<p>
+Content:
+<br>
+{{ form.content }}
+</p>
 
-    <button type="submit">
-        Post
-    </button>
+<p>
+Category:
+<br>
+{{ form.category }}
+</p>
+
+<p>
+Tags:
+<br>
+{{ form.tags }}
+</p>
+
+<button type="submit">
+Publish
+</button>
 
 </form>
 
-<hr>
-
 {% endif %}
 
-<!-- Posts list -->
+<hr>
 
 <h2>Posts</h2>
 
-<ul>
-
 {% for post in posts %}
 
-<li>
-
-<h3>{{ post.title }}</h3>
+<div style="border:1px solid black; padding:10px; margin:10px;">
 
 <p>{{ post.content }}</p>
 
-<small>
-{{ post.created_at }}
-</small>
+<p>
+Category:
+{{ post.category.name }}
+</p>
 
-</li>
+<p>
+Tags:
+{% for tag in post.tags.all %}
+#{{ tag.name }}
+{% endfor %}
+</p>
+
+<p>
+Likes: {{ post.likes.count }}
+</p>
+
+</div>
 
 {% empty %}
 
 <p>No posts yet</p>
 
 {% endfor %}
-
-</ul>
 
 {% endblock %}

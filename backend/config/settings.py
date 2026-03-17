@@ -36,6 +36,8 @@ INSTALLED_APPS = [
     'apps.comments',
     'apps.friends',
     "apps.users.apps.UsersConfig",
+
+    "taggit",
 ]
 
 # =========================
