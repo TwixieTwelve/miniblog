@@ -5,6 +5,11 @@ from apps.friends.models import Friendship
 from django.contrib.auth import get_user_model
 
 from taggit.managers import TaggableManager
+
+from django.urls import reverse
+
+
+
 # =========================
 # Custom Manager
 # =========================
@@ -86,6 +91,9 @@ class Post(models.Model):
     def __str__(self):
         return f"{self.author} - {self.content[:30]}"
     
+
+    def get_absolute_url(self):
+        return reverse('post-detail-page', args=[self.id])
 
     from django.contrib.auth import get_user_model
 

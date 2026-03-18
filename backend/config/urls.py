@@ -14,6 +14,13 @@ from django.conf.urls.static import static
 from django.conf import settings
 from django.conf.urls.static import static
 
+from django.contrib.sitemaps.views import sitemap
+from apps.posts.sitemaps import PostSitemap
+
+sitemaps = {
+    'posts': PostSitemap,
+}
+
 urlpatterns = [
     # Admin
     path('admin/', admin.site.urls),
@@ -31,7 +38,11 @@ urlpatterns = [
     path('posts/', include('apps.posts.urls')),
     path("users/", include("apps.users.urls")),
     path('comments/', include('apps.comments.urls')),
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
 ]
+
+
+
 
 # MEDIA files (for development)
 if settings.DEBUG:
